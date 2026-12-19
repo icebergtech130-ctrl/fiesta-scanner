@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Dopamine Prime</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#fff;font:400 15px/20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;opacity:0;transition:opacity .6s}
+  iframe{pointer-events:none}
+  iframe.listo{opacity:1;pointer-events:auto}
+  .espera{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+  .espera a{color:#0a84ff;text-decoration:none}
+  .rayos{width:26px;height:26px;margin:0 auto 14px;animation:gira .9s steps(8) infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .salida{position:fixed;z-index:5;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(40,40,44,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:13px;line-height:18px;white-space:nowrap;color:rgba(235,235,245,.75);text-decoration:none}
+  .ayuda{opacity:0;transition:opacity .4s;margin-top:18px;color:rgba(235,235,245,.6)}
+  .ayuda.ver{opacity:1}
+</style>
+</head>
+<body>
+<!-- Abre la fiesta dentro de esta página. Así el link funciona aunque el celular tenga varias cuentas de Google. -->
+<div class="espera">
+  <div>
+    <svg class="rayos" viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff">
+      <rect x="11" y="2" width="2" height="6" rx="1"/><rect x="11" y="2" width="2" height="6" rx="1" opacity=".89" transform="rotate(-45 12 12)"/>
+      <rect x="11" y="2" width="2" height="6" rx="1" opacity=".78" transform="rotate(-90 12 12)"/><rect x="11" y="2" width="2" height="6" rx="1" opacity=".67" transform="rotate(-135 12 12)"/>
+      <rect x="11" y="2" width="2" height="6" rx="1" opacity=".56" transform="rotate(-180 12 12)"/><rect x="11" y="2" width="2" height="6" rx="1" opacity=".45" transform="rotate(-225 12 12)"/>
+      <rect x="11" y="2" width="2" height="6" rx="1" opacity=".34" transform="rotate(-270 12 12)"/><rect x="11" y="2" width="2" height="6" rx="1" opacity=".23" transform="rotate(-315 12 12)"/></g></svg>
+    <div>Abriendo tu invitación…</div>
+    <div class="ayuda" id="ayuda">¿Tarda mucho? <a id="directo" href="#">Ábrela aquí</a></div>
+  </div>
+</div>
+<a class="salida" id="salida" href="#">¿No abre? Ábrela aquí</a>
+<script type="module">
+  import { URL_API } from './config.js';
+  const permitidos = new URLSearchParams();
+  const q = new URLSearchParams(location.search);
+  for (const k of ['inv', 't']) if (q.get(k)) permitidos.set(k, q.get(k).replace(/[^A-Za-z0-9-]/g, '').slice(0, 40));
+  const destino = URL_API + (permitidos.toString() ? '?' + permitidos : '');
+  document.getElementById('directo').href = destino; document.getElementById('salida').href = destino;
+  const f = document.createElement('iframe');
+  f.title = 'Fiesta'; f.allow = 'clipboard-write'; f.src = destino;
+  f.addEventListener('load', () => f.classList.add('listo'));
+  document.body.appendChild(f);
+  setTimeout(() => document.getElementById('ayuda').classList.add('ver'), 8000);
+</script>
+</body>
+</html>
