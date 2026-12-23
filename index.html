@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Puerta">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Puerta</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- 1. PIN, como la pantalla de bloqueo -->
+<section id="pin" class="pantalla activa">
+  <div class="pin-cab">
+    <div class="candado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg></div>
+    <h1>Tu código personal</h1>
+    <p class="version" id="ver"></p>
+    <p id="pinMsg">Escribe tu código (empieza con M-) y luego tu PIN de 4 números</p>
+    <input id="acceso" class="acceso" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" placeholder="M-ABC123.XXXXXXXXXXXX" aria-label="Código personal">
+    <button id="btnEntrar" class="boton-entrar" type="button">Entrar</button>
+    <div class="puntos" id="puntos"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="teclado" id="teclado">
+    <button>1</button><button>2<small>ABC</small></button><button>3<small>DEF</small></button>
+    <button>4<small>GHI</small></button><button>5<small>JKL</small></button><button>6<small>MNO</small></button>
+    <button>7<small>PQRS</small></button><button>8<small>TUV</small></button><button>9<small>WXYZ</small></button>
+    <button class="entrar" aria-label="Entrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></button><button>0</button><button class="borrar" aria-label="Borrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5h11A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-11L3 12Z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></svg></button>
+  </div>
+</section>
+
+<!-- 2. Cámara -->
+<section id="camara" class="pantalla">
+  <video id="video" playsinline muted></video>
+  <div class="velo"></div>
+  <div class="barra-sup glass">
+    <div><div class="eyebrow">Portero</div><div id="portero" class="portero">—</div></div>
+    <div class="estado-red"><span id="red" class="red ok">En línea</span><span id="pend" class="pend" hidden></span></div>
+    <div class="cont" id="cont">0</div>
+  </div>
+  <div class="visor" id="visor"><span></span><span></span><span></span><span></span></div>
+  <p class="ayuda" id="ayuda">Apunta al código QR</p>
+  <div class="barra-inf">
+    <button class="redondo glass" id="btnLinterna" aria-label="Linterna"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4l-2 3v10a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 10 20V10L8 7Z"/><path d="M8 7h8M12 13v2.5"/></svg></button>
+    <button class="pildora glass" id="btnCedula"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.4 16.3c.5-1.6 1.6-2.5 3.1-2.5s2.6.9 3.1 2.5M14.2 10h4.5M14.2 13.5h3"/></svg>Buscar por cédula</button>
+    <button class="redondo glass" id="btnSalio" aria-label="Salió alguien" title="Salió alguien (−1 al aforo)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button class="redondo glass" id="btnSalir" aria-label="Salir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5H6.6a2.1 2.1 0 0 0-2.1 2.1v10.8a2.1 2.1 0 0 0 2.1 2.1H14M10 12h10.5M17.4 8.6 20.8 12l-3.4 3.4"/></svg></button>
+  </div>
+</section>
+
+<!-- 3. Resultado a pantalla completa -->
+<section id="resultado" class="resultado" aria-live="assertive">
+  <div class="res-icono" id="resIcono"></div>
+  <h2 id="resTitulo"></h2>
+  <p id="resDetalle"></p>
+  <button class="btn-res" id="resAccion" hidden></button>
+  <p class="toca">Toca para continuar</p>
+</section>
+
+<!-- 4. Hoja: búsqueda por cédula -->
+<div class="scrim" id="scrim"></div>
+<section class="hoja glass" id="hoja" role="dialog" aria-label="Buscar por cédula">
+  <div class="agarre"></div>
+  <h3>Buscar por cédula</h3>
+  <input id="cedula" inputmode="numeric" maxlength="10" placeholder="10 dígitos" autocomplete="off">
+  <button class="btn-azul" id="btnBuscar">Buscar</button>
+</section>
+
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

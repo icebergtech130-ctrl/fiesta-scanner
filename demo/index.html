@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>window.google={script:{run:(function mk(ok,ko){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,ko)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){var a=arguments;setTimeout(function(){ok&&ok(({registrarDatos:function(c,f){return {ok:true,nombres:f.map(function(x){return x.nombres})}},reportarPago:function(){return {ok:true,mensaje:"Recibimos tu aviso. Cuando un organizador confirme el pago te llegará tu entrada por WhatsApp."}}})[k].apply(null,a))},500)}}})})()}};</script>
+<base target="_top">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<style>
+/* ============================================================
+   Sistema visual compartido · Human Interface Guidelines de Apple
+   Colores del sistema iOS (modo oscuro), estilos de texto de iOS,
+   listas agrupadas, controles en cápsula y materiales de vidrio.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  /* Fondos y texto del sistema (iOS, modo oscuro) */
+  --fondo:#000;--fondo2:#1c1c1e;--fondo3:#2c2c2e;--fondo4:#3a3a3c;
+  --texto:#fff;--texto2:rgba(235,235,245,.6);--texto3:rgba(235,235,245,.3);
+  --relleno:rgba(120,120,128,.36);--relleno2:rgba(120,120,128,.32);--relleno3:rgba(118,118,128,.24);--relleno4:rgba(118,118,128,.18);
+  --separador:rgba(84,84,88,.65);
+  /* Colores del sistema */
+  --azul:#0a84ff;--verde:#30d158;--rojo:#ff453a;--naranja:#ff9f0a;--amarillo:#ffd60a;--rosa:#ff375f;--morado:#bf5af2;--indigo:#5e5ce6;--cian:#64d2ff;--gris:#8e8e93;
+  /* Medidas */
+  --radio:22px;--radio-chico:12px;--margen:20px;
+  --resorte:cubic-bezier(.32,.72,0,1);--rebote:cubic-bezier(.34,1.56,.64,1);
+  /* Liquid Glass: capa translúcida con brillo en el borde, que refleja lo que tiene detrás */
+  --g-lite:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02) 55%),rgba(40,40,44,.58);
+  --g-desenfoque:blur(26px) saturate(170%);
+  /* Tipografía del sistema: SF Pro en Apple; la equivalente en Windows y Android */
+  --sistema:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif;
+  --redonda:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{margin:0;background:var(--fondo)}body{margin:0;background:transparent;color:var(--texto)}
+body{font:400 17px/22px var(--sistema);-webkit-font-smoothing:antialiased;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+a{color:var(--azul);text-decoration:none}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+
+/* ---------- Estilos de texto de iOS ---------- */
+.t-grande{font:700 34px/41px var(--display)}
+.t-1{font:700 28px/34px var(--display)}
+.t-2{font:700 22px/28px var(--display)}
+.t-3{font:600 20px/25px var(--display)}
+.t-titular{font:600 17px/22px var(--sistema)}
+.t-cuerpo{font:400 17px/22px var(--sistema)}
+.t-sub{font:400 15px/20px var(--sistema)}
+.t-nota{font:400 13px/18px var(--sistema)}
+.t-pie{font:400 12px/16px var(--sistema)}
+.sec{color:var(--texto2)}.ter{color:var(--texto3)}
+.redonda{font-family:var(--redonda);font-variant-numeric:tabular-nums}
+/* Titulares grandes, como en las páginas de producto de apple.com */
+.titular{font-family:var(--display);font-weight:700;letter-spacing:-.015em;line-height:1.08}
+
+/* Microgestos: todo responde al tacto, al foco y al aparecer */
+@keyframes aparece{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.tarjeta,.dato,.opcion,.casilla,.lista.vidrio{animation:aparece .55s var(--resorte) both}
+input:not([type=checkbox]):not([type=file]):focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px rgba(10,132,255,.3),0 0 22px rgba(10,132,255,.18);transition:box-shadow .25s}
+@media (hover:hover){button:not(:disabled):hover,a.celda:hover,.celda:hover{filter:brightness(1.08)}}
+.mg-onda{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);transform:translate(-50%,-50%) scale(0);animation:mgOnda .65s ease-out forwards}
+@keyframes mgOnda{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tarjeta,.dato,.opcion,.casilla,.lista.vidrio{animation:none}.mg-onda{display:none}}
+/* Título cromado: letras anchas e inclinadas, blancas, con luz azul arriba y rosa abajo */
+h1.titular,.titulo-grande.cursiva,.barra .compacto.cursiva{font-family:'Unbounded','Archivo Black',Impact,sans-serif!important;font-weight:900!important;font-style:normal;text-transform:uppercase;letter-spacing:-.03em!important;color:#fff!important;background:none!important;-webkit-text-stroke:0;filter:blur(.35px);
+  transform:skewX(-11deg);transform-origin:left bottom;text-shadow:0 -3px 9px rgba(70,110,255,.95),0 4px 7px rgba(255,45,150,.9),0 0 24px rgba(60,90,255,.75),0 0 48px rgba(40,70,255,.5)!important;animation:neonPulso 4.2s ease-in-out infinite}
+@keyframes neonPulso{0%,100%{text-shadow:0 -3px 9px rgba(70,110,255,.95),0 4px 7px rgba(255,45,150,.9),0 0 24px rgba(60,90,255,.75),0 0 48px rgba(40,70,255,.5)}50%{text-shadow:0 -4px 12px rgba(110,150,255,1),0 5px 10px rgba(255,70,170,1),0 0 34px rgba(80,110,255,.95),0 0 70px rgba(50,80,255,.7)}}
+@media (prefers-reduced-motion:reduce){h1.titular,.titulo-grande.cursiva,.barra .compacto.cursiva{animation:none}}
+
+.antetitulo{font:600 17px/22px var(--sistema);color:var(--rosa)}
+.centro{text-align:center}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 var(--margen) calc(48px + env(safe-area-inset-bottom))}
+
+/* ---------- Iconos (dibujados con la geometría de SF Symbols) ---------- */
+.ico{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.ico .r{fill:currentColor;stroke:none}
+.ficha{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;background:var(--c,var(--gris));flex:none}
+.ficha .ico{width:19px;height:19px;stroke-width:2.1}
+.ficha.grande{width:48px;height:48px;border-radius:12px}
+.ficha.grande .ico{width:27px;height:27px}
+.circulo{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.circulo .ico{width:46px;height:46px;stroke-width:2.2}
+.dibujar path{stroke-dasharray:60;stroke-dashoffset:60;animation:traza .7s var(--resorte) .15s forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+
+/* ---------- Listas agrupadas (como Ajustes) ---------- */
+.cab-seccion{font:400 13px/18px var(--sistema);color:var(--texto2);text-transform:uppercase;letter-spacing:.02em;margin:0 0 7px;padding:0 16px}
+.pie-seccion{font:400 13px/18px var(--sistema);color:var(--texto2);margin:7px 0 0;padding:0 16px}
+.seccion{margin-top:34px}
+.lista{background:var(--g-lite);-webkit-backdrop-filter:var(--g-desenfoque);backdrop-filter:var(--g-desenfoque);box-shadow:inset 0 .5px 0 rgba(255,255,255,.24),inset 0 0 0 .5px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.22);border-radius:var(--radio);overflow:hidden;position:relative}
+.celda{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:11px 16px;color:var(--texto);width:100%;text-align:left;border:0;background:transparent;font:400 17px/22px var(--sistema);transition:background .4s}
+.celda+.celda::before{content:"";position:absolute;top:0;right:0;left:var(--sangria,16px);height:1px;background:var(--separador);transform:scaleY(.5);transform-origin:top}
+.con-fichas{--sangria:60px}
+button.celda,a.celda,.celda.toque{cursor:pointer}
+button.celda:active,a.celda:active,.celda.toque:active{background:var(--fondo4);transition:none}
+.celda .crece{flex:1;min-width:0;display:flex;flex-direction:column}
+.celda .valor{color:var(--texto2);text-align:right}
+.celda .flecha{color:var(--texto3);width:15px;height:15px;stroke-width:2.6}
+.linea2{font:400 15px/20px var(--sistema);color:var(--texto2)}
+.celda.accion{color:var(--azul)}
+/* Campos en línea: etiqueta a la izquierda, texto a la derecha */
+.campo{cursor:text}
+.campo>span:first-child{width:122px;flex:none;transition:color .2s}
+.campo input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:2px 0;color:var(--texto);font:400 17px/22px var(--sistema)}
+.campo input::placeholder{color:var(--texto3)}
+.campo.mal>span:first-child{color:var(--rojo)}
+.campo .prefijo{color:var(--texto2);margin-right:-10px}
+
+/* ---------- Botones en cápsula ---------- */
+.boton{appearance:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 22px;border-radius:999px;
+  font:600 17px/22px var(--sistema);background:linear-gradient(180deg,rgba(72,160,255,.96),rgba(10,132,255,.8));color:#fff;cursor:pointer;text-decoration:none;
+  -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.14),0 8px 22px rgba(10,132,255,.38);
+  transition:transform .45s var(--rebote),filter .3s,opacity .2s,background .25s,box-shadow .3s}
+.boton:active{transform:scale(.97);filter:brightness(.82);transition:transform .08s ease-out,filter 0s}
+.boton[disabled]{opacity:.35;pointer-events:none}
+.boton.gris{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1));color:var(--texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.22)}
+.boton.tinte{background:linear-gradient(180deg,rgba(10,132,255,.32),rgba(10,132,255,.16));color:#6cb4ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(10,132,255,.4),0 6px 16px rgba(10,132,255,.2)}
+.boton.verde{background:linear-gradient(180deg,rgba(100,230,130,.97),rgba(48,209,88,.82));color:#04210d;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.1),0 8px 22px rgba(48,209,88,.34)}
+.boton.peligro{background:linear-gradient(180deg,rgba(255,69,58,.3),rgba(255,69,58,.14));color:#ff6a60;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,69,58,.4),0 6px 16px rgba(255,69,58,.18)}
+.boton.blanco{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(235,235,245,.86));color:#000;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(255,255,255,.18)}
+.boton.chico{width:auto;min-height:32px;padding:0 14px;font-size:15px;gap:5px}
+.boton.chico .ico{width:16px;height:16px}
+.botones{display:grid;gap:10px}
+
+/* ---------- Control segmentado ---------- */
+.segmentado{position:relative;display:flex;background:var(--relleno3);border-radius:999px;padding:3px;isolation:isolate;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 3px rgba(0,0,0,.4),inset 0 0 0 .5px rgba(255,255,255,.08)}
+.segmentado button{flex:1;position:relative;z-index:1;border:0;background:none;color:var(--texto);font:500 15px/20px var(--sistema);padding:7px 10px;border-radius:999px;cursor:pointer}
+.segmentado button.on{font-weight:600}
+.segmentado .pulgar{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.3);transition:transform .55s var(--rebote),width .55s var(--rebote),scale .4s var(--rebote)}
+.segmentado:active .pulgar{scale:1.07 1.12}
+
+/* ---------- Buscador ---------- */
+.buscador{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;background:var(--relleno3);color:var(--texto2)}
+.buscador input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--texto);padding:0;font:400 17px/22px var(--sistema)}
+.buscador input::placeholder{color:var(--texto2)}
+
+/* Luz de ambiente detrás de todo: es lo que el vidrio desenfoca y refleja */
+body::before{content:"";position:fixed;inset:-10% -10% auto -10%;height:86vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 46% at 18% 22%,rgba(10,132,255,.52),transparent 70%),radial-gradient(38% 42% at 82% 12%,rgba(191,90,242,.46),transparent 70%),radial-gradient(40% 40% at 60% 62%,rgba(255,55,95,.26),transparent 70%);
+  filter:blur(24px);animation:ambiente 18s ease-in-out infinite alternate}
+@keyframes ambiente{to{transform:translate3d(3%,6%,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* ---------- Materiales: Liquid Glass ---------- */
+/* Reglas: el vidrio va en controles y navegación (barra de pestañas, hojas, botones, avisos); el contenido va más sólido. */
+.vidrio{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 42%,rgba(255,255,255,.13));
+  -webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.1);backdrop-filter:blur(22px) saturate(210%) brightness(1.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 22px rgba(255,255,255,.05),0 12px 34px rgba(0,0,0,.32)}
+.vidrio,.hoja,.boton,.opcion,.qr-boton,.dato,.tarjeta{isolation:isolate}
+.boton,.opcion,.qr-boton,.dato,.tarjeta{position:relative}
+/* Brillo que sigue al dedo o al cursor (lo mueve vidrioVivo() en Comun) */
+.vidrio::before,.hoja::before,.boton::before,.opcion::before,.qr-boton::before,.dato::before,.tarjeta::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(150px circle at var(--lx,50%) var(--ly,0%),rgba(255,255,255,.36),rgba(255,255,255,0) 70%);transition:opacity .5s var(--resorte)}
+.toca::before{opacity:1;transition-duration:.12s}
+@media (hover:hover){.vidrio:hover::before,.hoja:hover::before,.boton:hover::before,.opcion:hover::before,.qr-boton:hover::before,.dato:hover::before{opacity:.75}}
+/* Filo de luz en el borde: más claro arriba a la izquierda y abajo a la derecha, como el cristal */
+.vidrio::after,.hoja::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
+  background:linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,255,255,.06) 32%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.42));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* ---------- Aviso (aparece arriba, como una notificación del sistema) ---------- */
+.aviso{position:fixed;z-index:90;left:50%;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:9px;max-width:calc(100% - 32px);
+  padding:12px 20px;border-radius:999px;font:600 15px/20px var(--sistema);color:#fff;
+  transform:translate(-50%,-150%) scale(.92);opacity:0;transition:transform .6s var(--resorte),opacity .35s;pointer-events:none}
+.aviso.ver{transform:translate(-50%,0);opacity:1}
+.aviso .ico{width:18px;height:18px;stroke-width:2.4}
+
+/* ---------- Indicador de actividad (rayos, como iOS) ---------- */
+.cargador{display:inline-block;width:20px;height:20px;animation:gira .9s steps(8) infinite;vertical-align:middle}
+.cargador svg{display:block;width:100%;height:100%}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ---------- Hojas que suben desde abajo ---------- */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;pointer-events:none;transition:opacity .4s,backdrop-filter .5s,-webkit-backdrop-filter .5s}
+.velo.ver{opacity:1;pointer-events:auto;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.hoja{position:fixed;z-index:41;left:8px;right:8px;bottom:8px;max-width:560px;margin:0 auto;border-radius:34px;padding:8px 20px calc(22px + env(safe-area-inset-bottom));
+  background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%),rgba(34,34,38,.6);-webkit-backdrop-filter:blur(46px) saturate(210%) brightness(1.06);backdrop-filter:blur(46px) saturate(210%) brightness(1.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 26px rgba(255,255,255,.04),0 -14px 50px rgba(0,0,0,.4);opacity:0;transform:translateY(calc(100% + 20px)) scale(.96);transition:transform .65s var(--resorte),opacity .35s;touch-action:none}
+.hoja.ver{transform:none;opacity:1}
+.agarre{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 18px}
+.hoja .cerrar{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:0;background:var(--relleno3);color:var(--texto2);display:grid;place-items:center;cursor:pointer}
+.hoja .cerrar .ico{width:14px;height:14px;stroke-width:2.6}
+
+/* ---------- Movimiento ---------- */
+.revelar{opacity:0;transform:translateY(26px);transition:opacity .9s var(--resorte),transform 1.1s var(--resorte)}
+.revelar.in{opacity:1;transform:none}
+.sacudir{animation:sacudir .45s}
+@keyframes sacudir{20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+:focus-visible{outline:3px solid rgba(10,132,255,.65);outline-offset:2px}
+button:focus:not(:focus-visible){outline:none}
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion:reduce){
+  .revelar{transform:none;transition:opacity .3s}
+  .boton,.hoja,.aviso,.segmentado .pulgar{transition:opacity .2s}
+  .hoja{transform:none}.hoja:not(.ver){pointer-events:none}
+  .dibujar path{animation:none;stroke-dashoffset:0}
+  .sacudir{animation:none}
+}
+@media (prefers-reduced-transparency:reduce){.vidrio,.hoja,.lista,.dato,.tarjeta,.opcion,.segmentado{background:var(--fondo2);-webkit-backdrop-filter:none;backdrop-filter:none}.vidrio::before,.hoja::before,.boton::before,.opcion::before,.qr-boton::before,.dato::before,.tarjeta::before{display:none}.velo.ver{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vidrio,.lista,.dato,.tarjeta,.opcion{background:var(--fondo2)}.hoja{background:#1e1e20}}
+@media (prefers-contrast:more){.vidrio::after,.hoja::after{background:rgba(255,255,255,.85)}}
+@media (prefers-contrast:more){:root{--texto2:rgba(235,235,245,.82);--texto3:rgba(235,235,245,.55);--separador:rgba(150,150,156,.9)}}
+.tarjeta-mapa{background:var(--fondo2);border-radius:24px;overflow:hidden;margin:6px 0 26px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.35)}
+.tarjeta-mapa .mapa{height:190px;position:relative}
+.tarjeta-mapa .mapa::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -28px 24px -18px var(--fondo2)}
+.tarjeta-mapa iframe{display:block;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.75) brightness(.95)}
+.tarjeta-mapa .celda{background:transparent;border-radius:0}
+</style>
+
+<style>
+@keyframes sacudeFoto{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+label.falta{animation:sacudeFoto .45s;box-shadow:0 0 0 2px var(--rojo,#ff453a) inset}
+/* ---------- Portada: video a pantalla completa que al bajar se recoge en una tarjeta ---------- */
+.portada{position:relative;height:175svh}
+.escena{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:#191006}
+.ambiente{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(60px) saturate(1.6) brightness(.5);opacity:0;transition:opacity 1.2s ease}
+.marco{position:absolute;inset:0;overflow:hidden;will-change:transform,border-radius;transform-origin:50% 45%;background:#191006}
+.marco video,.marco img{width:100%;height:100%;object-fit:cover;display:block}
+.marco video{opacity:0;transition:opacity 1s ease}
+.marco video.lista{opacity:1}
+.sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 46%,rgba(0,0,0,.82) 100%)}
+.titulos{position:absolute;left:0;right:0;bottom:0;padding:0 var(--margen) calc(40px + env(safe-area-inset-bottom));will-change:opacity,transform}
+.titulos>*{max-width:600px;margin-left:auto;margin-right:auto}
+.logoTop{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 18px);left:var(--margen);right:var(--margen);will-change:opacity,transform;pointer-events:none}
+.logoTop h1{margin:0;text-align:left;font-size:clamp(26px,calc((100vw - 2 * var(--margen)) / 9.4),74px);line-height:1.02;white-space:nowrap}
+.logoTop h1 .pal{display:block;white-space:nowrap}
+.logoTop .let{display:inline-block;animation:letRayo .7s cubic-bezier(.2,1.3,.3,1) both;animation-delay:calc(.15s + .04s * var(--k))}
+.logoTop .let:nth-child(odd){--d:-1}.logoTop .let:nth-child(even){--d:1}
+.logoTop h1{animation:none!important;filter:none!important}
+@keyframes letRayo{0%{opacity:0;transform:translate(calc(var(--d) * 22px),-60px) scale(.5) rotate(calc(var(--d) * 20deg))}60%{opacity:1;transform:translate(0,4px) scale(1.12)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.logoTop h1,.logoTop .let{animation:none}}
+.saludo{font:600 21px/26px var(--display);color:rgba(255,255,255,.92)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px 7px 11px;border-radius:999px;font:600 13px/18px var(--sistema);color:#fff}
+.chip .ico{width:15px;height:15px;stroke-width:2.2}
+.pausa{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;transition:transform .2s}
+.pausa:active{transform:scale(.9)}
+.sonido{top:calc(62px + env(safe-area-inset-top))}
+.pausa .ico{width:15px;height:15px}
+.bajar{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:24px;height:24px;margin-left:-12px;color:#fff;opacity:.5;animation:respira 2.6s ease-in-out infinite}
+@keyframes respira{50%{transform:translateY(5px);opacity:.2}}
+@media (min-width:820px){
+  .ambiente{opacity:1}
+  .marco{inset:auto;width:calc(86svh * 9 / 16);height:86svh;border-radius:38px;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+  .sombra{display:none}
+  .titulos{left:max(5vw,calc(50% - 560px));right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:min(36vw,440px);padding:0}
+}
+@media (min-width:820px) and (max-width:1180px){.titulos{display:none}}
+@media (prefers-reduced-motion:reduce){.bajar{animation:none}.portada{height:100svh}}
+
+/* ---------- Secciones tipo página de producto ---------- */
+.bloque{margin-top:96px}
+.bloque:first-child{margin-top:64px}
+.bloque .encabezado{text-align:center;margin-bottom:28px}
+.bloque h2{font-size:clamp(36px,9vw,48px);margin-top:6px}
+.bloque .bajada{font:400 19px/27px var(--sistema);color:var(--texto2);margin-top:12px}
+.afiche{width:100%;border-radius:28px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.1)}
+.video{position:relative;border-radius:28px;overflow:hidden;background:#111;aspect-ratio:9/16;max-height:78dvh;margin:0 auto}
+.video.ancho{aspect-ratio:16/9}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+/* Comparador de precios */
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{position:relative;background:var(--fondo2);border-radius:24px;padding:22px 16px 18px;text-align:center;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s}
+.plan.tuyo{box-shadow:inset 0 0 0 2px var(--azul)}
+.plan .ico{width:34px;height:34px;color:var(--texto2);stroke-width:1.6}
+.plan.tuyo .ico{color:var(--azul)}
+.plan .nombre{font:600 17px/22px var(--sistema);margin-top:10px}
+.plan .quien{font:400 13px/18px var(--sistema);color:var(--texto2)}
+.plan .precio{font:700 44px/1 var(--redonda);margin-top:16px;letter-spacing:-.01em}
+.plan .marca{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--azul);color:#fff;font:600 12px/16px var(--sistema);padding:3px 10px;border-radius:999px}
+.plan:not(.tuyo) .precio{color:var(--texto2)}
+.pasos{--sangria:62px}
+.pasos .celda{align-items:flex-start;padding:14px 16px}
+.pasos .ficha{margin-top:1px}
+/* Zona de acción */
+.cuenta .numero{font:600 20px/25px var(--redonda);letter-spacing:.01em}
+.copiar{transition:background .25s,color .25s}
+.copiar.hecho{background:rgba(48,209,88,.2);color:var(--verde)}
+.mini{width:36px;height:36px;border-radius:8px;object-fit:cover;display:none}
+.estado{padding:80px 8px 40px;text-align:center}
+.estado h1{margin:24px 0 10px}
+.estado p{max-width:340px;margin:0 auto;color:var(--texto2)}
+.archivo{display:none}
+.dos-botones{display:flex;gap:10px;margin-top:12px}.dos-botones .boton{flex:1;min-height:46px;padding:0 10px;font-size:15px}
+.enlace-quitar{appearance:none;border:0;background:none;color:var(--azul);font:inherit;font-size:14px;margin:10px auto 0;display:block;cursor:pointer}
+.privado{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--texto2);font:400 13px/18px var(--sistema);margin-top:28px;text-align:center}
+.privado .ico{width:14px;height:14px;flex:none}
+.fin{margin-top:80px;padding-top:18px;border-top:.5px solid var(--separador);color:var(--texto3);font:400 12px/16px var(--sistema);text-align:center}
+</style>
+</head>
+<body><div style="position:fixed;left:0;right:0;top:0;z-index:99999;background:#ff9500;color:#000;font:700 13px system-ui;text-align:center;padding:8px 10px">EJEMPLO · solo para ver cómo se llena. No es una invitación real y no se envía nada.</div>
+<div id="app"></div>
+<script>
+/* Piezas compartidas por todas las páginas: iconos, avisos, copiar, control segmentado y fechas. */
+
+// Iconos de línea en una cuadrícula de 24, con la geometría de SF Symbols (trazo redondeado).
+var ICONOS = {
+  ticket: '<path d="M3 6.8c0-.44.36-.8.8-.8h16.4c.44 0 .8.36.8.8v2.7a2.5 2.5 0 0 0 0 5v2.7c0 .44-.36.8-.8.8H3.8a.8.8 0 0 1-.8-.8v-2.7a2.5 2.5 0 0 0 0-5Z"/><path d="M15 7.6v1.2M15 11.4v1.2M15 15.2v1.2"/>',
+  llave: '<circle cx="7.5" cy="16.5" r="4"/><path d="M10.4 13.6 20 4M16.6 7.4l2.4 2.4M14.1 9.9l2 2"/>',
+  qr: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><path d="M14 14h2.6v2.6H14zM17.9 17.9h2.6v2.6h-2.6zM14 20.5h.6M20.5 14h.1"/>',
+  visor: '<path d="M4 8.5v-3C4 4.67 4.67 4 5.5 4h3M15.5 4h3c.83 0 1.5.67 1.5 1.5v3M20 15.5v3c0 .83-.67 1.5-1.5 1.5h-3M8.5 20h-3C4.67 20 4 19.33 4 18.5v-3"/><path d="M8 12h8"/>',
+  lista: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle class="r" cx="4.8" cy="6.5" r="1.3"/><circle class="r" cx="4.8" cy="12" r="1.3"/><circle class="r" cx="4.8" cy="17.5" r="1.3"/>',
+  mas: '<path d="M12 5v14M5 12h14"/>',
+  masCirculo: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  arena: '<path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 4.2 4.5 5.4 4.5 8.5s-4.5 4.3-4.5 8.5M16.5 3.5c0 4.2-4.5 5.4-4.5 8.5s4.5 4.3 4.5 8.5"/>',
+  candado: '<rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/>',
+  check: '<path d="M5 12.5l4.6 4.6L19 7.6"/>',
+  checkCirculo: '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/>',
+  x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  alerta: '<path d="M10.27 4.3 3 17.2A2 2 0 0 0 4.73 20.2h14.54A2 2 0 0 0 21 17.2L13.73 4.3a2 2 0 0 0-3.46 0Z"/><path d="M12 9.2v4.4M12 16.9v.1"/>',
+  persona: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/>',
+  personas: '<circle cx="9" cy="8.2" r="3.5"/><path d="M2.5 20c.6-3.4 3.1-5.4 6.5-5.4s5.9 2 6.5 5.4"/><path d="M15.2 5a3.3 3.3 0 0 1 0 6.4M17.2 14.8c2.4.5 3.9 2.3 4.3 5.2"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  pin: '<path d="M12 21.2s-6.8-5.8-6.8-11.4a6.8 6.8 0 0 1 13.6 0c0 5.6-6.8 11.4-6.8 11.4Z"/><circle cx="12" cy="9.8" r="2.4"/>',
+  banco: '<path d="M3.5 9 12 4.3 20.5 9M5.2 10.5v6.6M9.7 10.5v6.6M14.3 10.5v6.6M18.8 10.5v6.6M3.5 20h17"/>',
+  copiar: '<rect x="8.5" y="8.5" width="11.5" height="12.5" rx="2.2"/><path d="M15.5 8.5V5.6a2.1 2.1 0 0 0-2.1-2.1H6.1A2.1 2.1 0 0 0 4 5.6v8.8a2.1 2.1 0 0 0 2.1 2.1h2.4"/>',
+  abrir: '<path d="M7 17 17 7M9 7h8v8"/>',
+  flecha: '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+  buscar: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20"/>',
+  foto: '<rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.5" cy="9.6" r="1.7"/><path d="m3.5 17.3 5-4.3 4 3.4 3-2.6 5 4.1"/>',
+  sol: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>',
+  cedula: '<rect x="2.5" y="5" width="19" height="14" rx="2.6"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.4 16.3c.5-1.6 1.6-2.5 3.1-2.5s2.6.9 3.1 2.5M14.2 10h4.5M14.2 13.5h3"/>',
+  camara: '<path d="M4.5 7.5h3L9 5h6l1.5 2.5h3A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5Z"/><circle cx="12" cy="13" r="3.6"/>',
+  mensaje: '<path d="M12 3.6c4.97 0 9 3.36 9 7.5s-4.03 7.5-9 7.5c-1 0-1.96-.13-2.86-.38L4.4 20.1l1.16-3.6C4.27 15.2 3 13.24 3 11.1c0-4.14 4.03-7.5 9-7.5Z"/>',
+  enviar: '<path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14 3.5 10Z"/>',
+  tarjeta: '<rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M2.5 9.6h19M6 15h4"/>',
+  salir: '<path d="M14 4.5H6.6a2.1 2.1 0 0 0-2.1 2.1v10.8a2.1 2.1 0 0 0 2.1 2.1H14M10 12h10.5M17.4 8.6 20.8 12l-3.4 3.4"/>',
+  play: '<path class="r" d="M7.5 4.9v14.2a1 1 0 0 0 1.52.85l11.4-7.1a1 1 0 0 0 0-1.7L9.02 4.05A1 1 0 0 0 7.5 4.9Z"/>',
+  sonido: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mudo: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+  pausa: '<rect class="r" x="5.5" y="4" width="4.6" height="16" rx="1.3"/><rect class="r" x="13.9" y="4" width="4.6" height="16" rx="1.3"/>',
+  abajo: '<path d="M6 9.5l6 6 6-6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
+  grafico: '<path d="M4 20.5h16"/><rect x="5" y="11" width="3.6" height="6.5" rx="1"/><rect x="10.2" y="6" width="3.6" height="11.5" rx="1"/><rect x="15.4" y="13.5" width="3.6" height="4" rx="1"/>',
+  atras: '<path d="M14.5 5.5 8 12l6.5 6.5"/>'
+};
+// Sonido de éxito: la misma melodía de «Manhattan» (escala que sube, una nota por letra, y un acorde amplio al final).
+var NOTAS_M = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
+var ACORDE_M = [130.81, 196.0, 261.63, 329.63, 392.0, 493.88, 659.25];
+function tonoM(ctx, f, t, dur, vol, tipo) {
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = tipo || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+/* iPhone solo deja sonar si el audio se activó durante un toque: se crea al primer toque y se reutiliza. */
+var ctxAudio = null;
+function audio_() {
+  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  if (!ctxAudio) { try { ctxAudio = new AC(); } catch (e) { return null; } }
+  if (ctxAudio.state !== 'running') { try { ctxAudio.resume(); } catch (e) {} }
+  return ctxAudio;
+}
+['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, audio_, { passive: true }); });
+function sonidoManhattan() {
+  var ctx = audio_(); if (!ctx) return;
+  try {
+    var t = ctx.currentTime + 0.05, paso = 0.26;
+    NOTAS_M.forEach(function (f, i) { tonoM(ctx, f, t + i * paso, 0.9, 0.07); });
+    var fin = t + NOTAS_M.length * paso + 0.25;
+    ACORDE_M.forEach(function (f, i) { tonoM(ctx, f, fin + i * 0.03, 2.6, 0.045, i < 3 ? 'triangle' : 'sine'); });
+  } catch (e) {}
+}
+/* Al enviar el pago: dos notas suaves que suben, corta y limpia (como el aviso de pago de un teléfono). */
+// Suena SIEMPRE que se pueda: si el celular aún tiene el audio dormido, se despierta y suena apenas despierta; si no, al primer toque.
+function cuandoSuene_(sonar) {
+  var c = audio_(); if (!c) return;
+  if (c.state === 'running') { sonar(); return; }
+  var hecho = false;
+  function intentar() { if (hecho) return; var c2 = audio_(); if (c2 && c2.state === 'running') { hecho = true; sonar(); } }
+  try { var p = c.resume(); if (p && p.then) p.then(intentar, function () {}); } catch (e) {}
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, intentar, { passive: true, once: true }); });
+  setTimeout(intentar, 400);
+}
+function sonidoCompra() { cuandoSuene_(sonidoCompraYa_); }
+function sonidoCompraYa_() {
+  var ctx = audio_(); if (!ctx) return;
+  try {
+    var t = ctx.currentTime + 0.03;
+    tonoM(ctx, 783.99, t, 0.55, 0.07);
+    tonoM(ctx, 1174.66, t + 0.12, 1.2, 0.07);
+    tonoM(ctx, 1567.98, t + 0.12, 0.9, 0.022, 'sine');
+  } catch (e) {}
+}
+/* Al abrir la entrada con el QR: el sonido de Manhattan. Si el celular aún no deja sonar (no hubo ningún toque), suena al primer toque. */
+function sonidoEntrada() {
+  var ya = false;
+  function sonar() { if (ya) return; var c = audio_(); if (!c) return; if (c.state === 'running') { ya = true; sonidoManhattan(); } }
+  sonar();
+  if (!ya) ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+    var f = function () { document.removeEventListener(ev, f, true); setTimeout(function () { sonar(); }, 60); };
+    document.addEventListener(ev, f, true);
+  });
+}
+/* QR dibujado aquí mismo con la librería local: el token nunca sale a un servicio externo. Contiene lo mismo que la entrada: FRQR-<token>. */
+function qrSvg(token, celda) {
+  if (typeof qrcode !== 'function' || !token) return '';
+  try { var q = qrcode(0, 'M'); q.addData('FRQR-' + token); q.make(); return q.createSvgTag(celda || 3, 2); } catch (e) { return ''; }
+}
+function qrMini(token) {
+  var svg = qrSvg(token, 2);
+  return svg ? '<button type="button" class="qr-mini" data-qrgrande="' + esc(token) + '" aria-label="Ver el QR grande">' + svg + '</button>' : '';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-qrgrande]');
+  if (b) {
+    var v = document.createElement('div'); v.className = 'qr-velo';
+    v.innerHTML = '<div class="qr-caja">' + qrSvg(b.dataset.qrgrande, 8) + '<span>Toca para cerrar</span></div>';
+    v.addEventListener('click', function () { v.classList.remove('ver'); setTimeout(function () { v.remove(); }, 250); });
+    document.body.appendChild(v); requestAnimationFrame(function () { v.classList.add('ver'); });
+  }
+});
+function ico(n, clase) { return '<svg class="ico ' + (clase || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS[n] || '') + '</svg>'; }
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+/* Liquid Glass vivo: un brillo sigue al dedo o al cursor sobre el vidrio (solo cambia 2 variables CSS) */
+(function () {
+  var SEL = '.vidrio,.hoja,.boton,.opcion,.qr-boton,.dato,.tarjeta', activo = null;
+  function mover(e) {
+    var el = e.target.closest && e.target.closest(SEL); if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--lx', (e.clientX - r.left) + 'px'); el.style.setProperty('--ly', (e.clientY - r.top) + 'px');
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest && e.target.closest(SEL); if (!el) return;
+    mover(e); el.classList.add('toca'); activo = el;
+  }, { passive: true });
+  document.addEventListener('pointermove', function (e) { if (activo) mover(e); }, { passive: true });
+  function soltar() { if (activo) { var a = activo; activo = null; setTimeout(function () { a.classList.remove('toca'); }, 140); } }
+  document.addEventListener('pointerup', soltar, { passive: true }); document.addEventListener('pointercancel', soltar, { passive: true });
+})();
+function vibrar(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+// Indicador de actividad de 8 rayos, como el de iOS.
+function cargador() {
+  var r = '';
+  for (var i = 0; i < 8; i++) r += '<rect x="11" y="2" width="2" height="6" rx="1" fill="currentColor" opacity="' + (1 - i * .11).toFixed(2) + '" transform="rotate(' + (-i * 45) + ' 12 12)"/>';
+  return '<span class="cargador" role="progressbar" aria-label="Cargando"><svg viewBox="0 0 24 24">' + r + '</svg></span>';
+}
+
+// Aviso que baja desde arriba unos segundos.
+var avisoT = null;
+function aviso(texto, icono, color) {
+  var e = document.getElementById('aviso');
+  if (!e) { e = document.createElement('div'); e.id = 'aviso'; e.className = 'aviso vidrio'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.innerHTML = (icono ? '<span style="color:' + (color || 'var(--verde)') + ';display:flex">' + ico(icono) + '</span>' : '') + '<span>' + esc(texto) + '</span>';
+  e.classList.remove('ver'); void e.offsetWidth; e.classList.add('ver');
+  clearTimeout(avisoT); avisoT = setTimeout(function () { e.classList.remove('ver'); }, 2400);
+}
+function avisoError(texto) { aviso(texto, 'alerta', 'var(--naranja)'); vibrar([30, 40, 30]); }
+
+function copiarTexto(t) {
+  return new Promise(function (ok, mal) {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(ok, respaldo); } else respaldo();
+    function respaldo() {
+      var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select();
+      try { document.execCommand('copy') ? ok() : mal(); } catch (e) { mal(); } a.remove();
+    }
+  });
+}
+
+// Control segmentado con el "pulgar" que se desliza de una opción a otra.
+function segmentado(el, alCambiar) {
+  var pul = el.querySelector('.pulgar');
+  if (!pul) { pul = document.createElement('i'); pul.className = 'pulgar'; el.insertBefore(pul, el.firstChild); }
+  var bs = $$('button', el);
+  function mover(b, sinAnimar) {
+    if (!b) return;
+    if (sinAnimar) pul.style.transition = 'none';
+    pul.style.width = b.offsetWidth + 'px'; pul.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    if (sinAnimar) { void pul.offsetWidth; pul.style.transition = ''; }
+  }
+  bs.forEach(function (b) {
+    b.setAttribute('role', 'tab');
+    b.addEventListener('click', function () {
+      if (b.classList.contains('on')) return;
+      bs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      mover(b); vibrar(6); if (alCambiar) alCambiar(b);
+    });
+  });
+  el.setAttribute('role', 'tablist');
+  var colocar = function () { mover(el.querySelector('button.on') || bs[0], true); };
+  requestAnimationFrame(colocar); addEventListener('resize', colocar);
+  return { colocar: colocar };
+}
+
+// Hojas: se abren con abrirHoja(id) y se cierran tocando fuera o arrastrando hacia abajo.
+var hojaAbierta = null;
+function abrirHoja(id) {
+  var velo = document.getElementById('velo');
+  if (hojaAbierta) document.getElementById(hojaAbierta).classList.remove('ver');
+  hojaAbierta = id || null;
+  if (velo) velo.classList.toggle('ver', !!id);
+  if (id) {
+    var h = document.getElementById(id); h.classList.add('ver');
+    setTimeout(function () { var i = h.querySelector('input'); if (i && matchMedia('(pointer:fine)').matches) i.focus(); }, 420);
+  }
+}
+function prepararHojas() {
+  var velo = document.getElementById('velo'); if (velo) velo.addEventListener('click', function () { abrirHoja(null); });
+  $$('.hoja').forEach(function (h) {
+    $$('.cerrar', h).forEach(function (c) { c.addEventListener('click', function () { abrirHoja(null); }); });
+    var y0 = null, dy = 0, t0 = 0;
+    h.addEventListener('pointerdown', function (e) { if (/INPUT|BUTTON|A/.test(e.target.tagName) || e.target.closest('button')) return; y0 = e.clientY; t0 = e.timeStamp; h.style.transition = 'none'; });
+    h.addEventListener('pointermove', function (e) {
+      if (y0 === null) return; var d = e.clientY - y0;
+      dy = d > 0 ? d : -Math.pow(-d, .7);          // hacia arriba resiste, como una goma
+      h.style.transform = 'translateY(' + dy + 'px)';
+    });
+    var soltar = function (e) {
+      if (y0 === null) return;
+      var v = dy / Math.max(1, e.timeStamp - t0);  // px por ms
+      h.style.transition = ''; h.style.transform = '';
+      if (dy > 120 || v > .6) abrirHoja(null);
+      y0 = null; dy = 0;
+    };
+    h.addEventListener('pointerup', soltar); h.addEventListener('pointercancel', soltar);
+  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') abrirHoja(null); });
+}
+
+// Aparece al entrar en pantalla.
+function revelar() {
+  var els = $$('.revelar:not(.in)');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }); }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (e) { obs.observe(e); });
+}
+
+function fechaPartes(f) {
+  var m = String(f || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}):(\d{2}))?/);
+  if (!m) return { completa: String(f || ''), dia: String(f || ''), corta: String(f || ''), hora: '' };
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  var mayus = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+  var hora = m[4] ? m[4] + ':' + m[5] : '';
+  var dia = mayus(d.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' }));
+  return { dia: dia, completa: dia + (hora ? ' · ' + hora : ''), corta: d.toLocaleDateString('es-EC', { day: 'numeric', month: 'short' }).replace('.', ''), semana: mayus(d.toLocaleDateString('es-EC', { weekday: 'short' }).replace('.', '')), hora: hora };
+}
+function iniciales(n) { return String(n || '').trim().split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0); }).join('').toUpperCase(); }
+
+// Microgestos: al tocar, el elemento se hunde y vuelve con rebote; deja una onda de luz y un toquecito háptico.
+(function () {
+  var SEL = 'button,a[href],.celda,.opcion,.casilla,.dato,.chip,.qr-mini,.pestanas button,[role=button],[data-abrir]';
+  var reducido = matchMedia('(prefers-reduced-motion:reduce)').matches, pres = null;
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest && e.target.closest(SEL); if (!el || el.disabled || reducido) return;
+    pres = el; el.__mg && el.__mg.cancel();
+    el.__mg = el.animate([{ scale: 1 }, { scale: .955 }], { duration: 110, easing: 'ease-out', fill: 'forwards' });
+    vibrar(6);
+    var cs = getComputedStyle(el);
+    if (cs.position !== 'static' && el.getBoundingClientRect().width > 90) {
+      var r = el.getBoundingClientRect(), o = document.createElement('span'), t = Math.max(r.width, r.height) * 2.2;
+      o.className = 'mg-onda'; o.style.cssText = 'left:' + (e.clientX - r.left) + 'px;top:' + (e.clientY - r.top) + 'px;width:' + t + 'px;height:' + t + 'px';
+      el.appendChild(o); setTimeout(function () { o.remove(); }, 700);
+    }
+  }, { passive: true });
+  function soltar() {
+    if (!pres) return; var el = pres; pres = null;
+    el.__mg && el.__mg.cancel();
+    el.__mg = el.animate([{ scale: .955 }, { scale: 1.025, offset: .55 }, { scale: 1 }], { duration: 460, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+  }
+  document.addEventListener('pointerup', soltar, { passive: true });
+  document.addEventListener('pointercancel', soltar, { passive: true });
+})();
+
+// Firma al final de cada pagina.
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.firma{padding:28px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;font:500 12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;color:inherit;opacity:.55}.firma b{font-weight:700}';
+  document.head.appendChild(st);
+  var f = document.createElement('div'); f.className = 'firma';
+  f.innerHTML = 'Creado por <b>Miguel Reina</b> \u00B7 empresa <b>Iceberg Tech SAS</b>';
+  document.body.appendChild(f);
+})();
+</script>
+
+<style>
+.comp{padding:10px 16px 12px}
+.comp img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:rgba(120,120,128,.14);cursor:zoom-in}
+.comp ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;line-height:1.35;text-align:left}
+.comp li{padding:3px 0}.comp li.si{color:var(--verde)}.comp li.no{color:var(--naranja);font-weight:600}
+.comp .nota{margin:6px 0 0;font-size:12px;opacity:.65;text-align:left}
+.comp-grande{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.94);overflow:auto;display:flex;cursor:zoom-out}
+.comp-grande img{max-width:100%;margin:auto}
+</style>
+<script>
+// Muestra el comprobante dentro de la tarjeta del pago: primero la foto y despues lo que no cuadra.
+// pedir(cual, idPago, listo, fallo) hace la llamada al servidor; cual es 'foto' o 'revisar'.
+function montarComprobantes(raiz, pedir) {
+  var cargarUno = function (caja) {
+    var id = caja.getAttribute('data-foto');
+    var malo = function (m) { caja.innerHTML = '<p class="nota">' + esc(m || 'No se pudo cargar la foto.') + '</p>'; };
+    pedir('foto', id, function (r) {
+      if (!r || !r.ok) return malo(r && r.mensaje);
+      caja.innerHTML = '<img alt="Comprobante de pago" src="' + esc(r.foto) + '"><ul></ul><p class="nota">Revisando la foto…</p>';
+      var ul = caja.querySelector('ul'), nota = caja.querySelector('.nota');
+      var poner = function (xs) {
+        (xs || []).forEach(function (x) {
+          var li = document.createElement('li'); li.className = x.ok ? 'si' : 'no';
+          li.textContent = (x.ok ? '✓ ' : '⚠ ') + x.texto; ul.appendChild(li);
+        });
+      };
+      var fin = function () { nota.textContent = 'Estas señales ayudan, pero no prueban que sea auténtico. Antes de aprobar, confirma el dinero en tu banco.'; };
+      poner(r.revision);
+      pedir('revisar', id, function (v) { poner(v && v.revision); fin(); }, function () { poner([{ ok: false, texto: 'No se pudo revisar: mírala a ojo' }]); fin(); });
+    }, function () { malo(); });
+  };
+  var ver = window.IntersectionObserver && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { ver.unobserve(e.target); cargarUno(e.target); } });
+  }, { rootMargin: '200px' });
+  $$('[data-foto]', raiz).forEach(function (c) { c.innerHTML = '<p class="nota">Cargando comprobante…</p>'; if (ver) ver.observe(c); else cargarUno(c); });
+}
+document.addEventListener('click', function (e) {
+  var grande = e.target.closest('.comp-grande');
+  if (grande) { grande.parentNode.removeChild(grande); return; }
+  var i = e.target.closest('.comp img'); if (!i) return;
+  var d = document.createElement('div'); d.className = 'comp-grande'; d.innerHTML = '<img alt="Comprobante" src="' + esc(i.src) + '">'; document.body.appendChild(d);
+});
+</script>
+
+<script>
+var D = {"valida":true,"registrado":false,"precioIndividual":10,"precioPareja":15,"codigo":"K7MQ2XPA","nombres":["Sofía","Mateo"],"tipo":"Pareja","precio":15,"evento":"I ❤️ CHONE","fecha":"2027-01-01 00:30","afiche":"../portada/afiche.jpg","video":"","cupo":150,"portada":"../portada/portada.mp4","portadaPoster":"../portada/portada.jpg","bancos":["Banco Pichincha · cuenta de ejemplo","Banco Guayaquil · cuenta de ejemplo"],"estado":"abierta","motivo":""};
+
+// Enlaces de Drive/YouTube a algo que se pueda mostrar.
+function idDrive(u) { var m = String(u).match(/(?:\/d\/|id=)([\w-]{20,})/); return m && /drive\.google|docs\.google/.test(u) ? m[1] : null; }
+function urlImagen(u) { var id = idDrive(u); return id ? 'https://lh3.googleusercontent.com/d/' + id + '=w1600' : u; }
+function htmlVideo(u) {
+  if (!u) return '';
+  var yt = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  if (yt) return '<div class="video' + (/shorts/.test(u) ? '' : ' ancho') + '"><iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  var id = idDrive(u);
+  if (id) return '<div class="video"><iframe src="https://drive.google.com/file/d/' + id + '/preview" allow="autoplay"></iframe></div>';
+  return '<div class="video"><video src="' + esc(u) + '" controls playsinline preload="metadata"></video></div>';
+}
+function numeroCuenta(t) { var m = String(t).match(/\d[\d\s-]{5,}\d/g); return m ? m.sort(function (a, b) { return b.length - a.length; })[0].replace(/\D/g, '') : ''; }
+
+// Pantalla de un solo mensaje (listo, no válida...).
+function pantallaEstado(icono, color, titulo, texto) {
+  $('#app').innerHTML = '<main class="wrap"><div class="estado"><div class="circulo" style="--c:' + color + '">' + ico(icono, 'dibujar') + '</div>' +
+    '<h1 class="t-1">' + esc(titulo) + '</h1><p>' + esc(texto) + '</p></div></main>';
+  scrollTo(0, 0);
+}
+
+// ---------- Portada ----------
+function portadaHtml(nombres) {
+  var poster = D.portadaPoster;   // el afiche viejo (Prime Fitness, 26 de dic) ya no se muestra en ningún lado
+  var medio = D.portada
+    ? '<video id="vPortada" muted loop playsinline autoplay preload="auto" poster="' + esc(poster) + '" aria-label="Video de la fiesta"><source src="' + esc(D.portada) + '" type="video/mp4"></video>'
+    : '<img src="' + esc(poster) + '" alt="">';
+  return '<section class="portada" id="portada"><div class="escena">' +
+    '<div class="ambiente" style="background-image:url(\'' + esc(poster) + '\')"></div>' +
+    '<div class="marco" id="marco">' + medio + '</div><div class="sombra"></div>' +
+    '<div class="titulos" id="titulos">' +
+      '<div class="saludo">' + esc(nombres) + ', estás en la lista.</div>' +
+      '<div class="chips"><span class="chip vidrio">' + ico('calendario') + esc(fechaPartes(D.fecha).completa) + '</span><span class="chip vidrio">' + ico('pin') + 'Lugar secreto</span></div></div>' +
+    (D.portada ? '<button class="pausa vidrio" id="pausa" aria-label="Pausar video">' + ico('pausa') + '</button><button class="pausa sonido vidrio" id="sonido" aria-label="Activar sonido">' + ico('mudo') + '</button>' : '') +
+    '<span class="bajar" id="bajar">' + ico('abajo') + '</span>' +
+  '</div></section>';
+}
+
+// Al bajar: el video se recoge en una tarjeta, el título se va, ligado al dedo.
+function iniciarPortada() {
+  var sec = $('#portada'), marco = $('#marco'), tit = $('#titulos'), logo = $('#logoTop'), bajar = $('#bajar');
+  var v = $('#vPortada'), btn = $('#pausa');
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, ancho = matchMedia('(min-width: 820px)');
+  var tramo = function (p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); };
+  var suave = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var pedido = false;
+  function pintar() {
+    pedido = false;
+    var alto = sec.offsetHeight - innerHeight, p = alto > 0 ? Math.min(1, Math.max(0, scrollY / alto)) : 0;
+    var a = suave(tramo(p, 0, .55));
+    marco.style.transform = 'scale(' + (1 - (ancho.matches ? .08 : .12) * a) + ')';
+    if (!ancho.matches) marco.style.borderRadius = (38 * a) + 'px';
+    var t = tramo(p, 0, .28);
+    tit.style.opacity = 1 - t;
+    if (logo) logo.style.opacity = 1 - t;
+    tit.style.transform = (ancho.matches ? 'translateY(-50%) ' : '') + 'translateY(' + (-30 * t) + 'px)';
+        marco.style.opacity = 1 - .5 * tramo(p, .25, .55);
+    bajar.style.visibility = p > .04 ? 'hidden' : 'visible';
+  }
+  if (!quieto) {
+    addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } }, { passive: true });
+    addEventListener('resize', pintar);
+    pintar();
+  }
+  if (!v) return;
+  var estado = function (sonando) { btn.innerHTML = ico(sonando ? 'pausa' : 'play'); btn.setAttribute('aria-label', sonando ? 'Pausar video' : 'Reproducir video'); };
+  v.addEventListener('playing', function () { v.classList.add('lista'); estado(true); });
+  v.addEventListener('pause', function () { estado(false); });
+  v.addEventListener('error', function () { v.style.display = 'none'; btn.hidden = true; $('#sonido').hidden = true; }, true);
+  if (quieto) { v.removeAttribute('autoplay'); v.pause(); v.classList.add('lista'); estado(false); }
+  else { var intento = v.play(); if (intento && intento.catch) intento.catch(function () { v.classList.add('lista'); estado(false); }); }
+  // A los 8 segundos de video baja sola hasta la fecha y los precios (una sola vez, y solo si la persona no tocó nada todavía).
+  var tocó = false, bajó = false;
+  ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { addEventListener(ev, function () { tocó = true; }, { passive: true, once: true }); });
+  v.addEventListener('timeupdate', function () {
+    if (bajó || tocó || quieto || v.currentTime < 8) return;
+    bajó = true;
+    if (scrollY > 40) return;
+    var d = $('#precios'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // El video trae su música. Los celulares solo dejan sonar un video si la persona lo pide: empieza en silencio y este botón lo activa.
+  var snd = $('#sonido');
+  snd.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted && v.paused) v.play().catch(function () {}); snd.innerHTML = ico(v.muted ? 'mudo' : 'sonido'); snd.setAttribute('aria-label', v.muted ? 'Activar sonido' : 'Silenciar'); });
+  btn.addEventListener('click', function () { btn.dataset.manual = v.paused ? '' : '1'; if (v.paused) v.play(); else v.pause(); });
+  // Ahorra batería: el video se detiene cuando ya no se ve.
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) v.pause(); else if (!quieto && btn.dataset.manual !== '1') v.play().catch(function () {}); }); }).observe(marco);
+}
+
+// ---------- Página ----------
+function render() {
+  if (!D.valida) return pantallaEstado('candado', 'var(--gris)', 'Invitación no válida', 'Este enlace no existe o ya no está activo. Pide tu invitación a quien te invitó.');
+  var nombres = D.nombres.join(' y ');
+  var pInd = D.precioIndividual || 10, pPar = D.precioPareja || 15, pareja = D.tipo === 'Pareja';
+  var plan = function (esTuyo, icono, nombre, quien, precio) {
+    return '<button type="button" class="plan' + (esTuyo ? ' tuyo' : '') + '" data-precio="' + precio + '" aria-pressed="' + esTuyo + '" style="border:0;font:inherit;color:inherit;cursor:pointer;width:100%"><span class="marca" style="' + (esTuyo ? '' : 'display:none') + '">Tu elección</span>' + ico(icono) +
+      '<div class="nombre">' + nombre + '</div><div class="quien">' + quien + '</div><div class="precio">$' + precio + '</div></button>';
+  };
+  var paso = function (icono, color, titulo, texto, abre) {
+    return '<' + (abre ? 'button type="button" data-abre="1" class="celda toque" style="text-align:left;width:100%"' : 'div class="celda"') + '><span class="ficha" style="--c:' + color + '">' + ico(icono) + '</span><span class="crece"><span class="t-titular">' + titulo + '</span><span class="linea2">' + texto + '</span></span></' + (abre ? 'button' : 'div') + '>';
+  };
+  $('#app').innerHTML =
+    portadaHtml(nombres) +
+    '<main class="wrap">' +
+      (D.video ? '<section class="bloque revelar"><div class="encabezado"><div class="antetitulo">El adelanto</div><h2 class="titular">Mira lo que viene.</h2></div>' + htmlVideo(D.video) + '</section>' : '') +
+      '<section class="bloque revelar" id="precios"><div class="encabezado"><div class="antetitulo">Recepciones ENA · Chone</div><h2 class="titular" style="font-size:clamp(20px,6vw,38px);white-space:nowrap">' + esc(fechaPartes(D.fecha).completa) + '</h2>' +
+        '<p class="bajada">Lugar: Recepciones ENA, Chone. Paga una sola vez y entras con tu QR.</p></div>' +
+        '<div class="planes">' + plan(true, 'persona', 'Preventa', 'Hasta el 31 de diciembre', pInd) + plan(false, 'personas', 'Día del evento', '1 de enero', pPar) + '</div>' +
+        '<div class="encabezado" style="margin-top:34px"><div class="antetitulo">Pasos a seguir</div><h2 class="titular">Así entras.</h2></div>' +
+        '<div class="lista con-fichas pasos">' +
+          paso('cedula', 'var(--azul)', '1 · Completa tus datos', 'Toca aquí para llenarlos.', 1) +
+          paso('banco', 'var(--verde)', '2 · Transfiere', 'Pichincha o Guayaquil, o pide pagar en efectivo.', 1) +
+          paso('foto', 'var(--indigo)', '3 · Avisa tu pago', 'Banco, comprobante, monto y foto.', 1) +
+          paso('qr', 'var(--morado)', '4 · Recibe tu QR', 'Te llega por WhatsApp, con la dirección.') +
+        '</div></section>' +
+      '<section class="bloque revelar" id="zona" hidden></section>' +
+      '<p class="fin">' + 'Invitación de ' + esc(nombres) + '</p>' +
+    '</main>';
+  iniciarPortada();
+  pintarZona();
+  $$('.plan[data-precio]').forEach(function (b) { b.addEventListener('click', function () {
+    precioElegido = Number(b.dataset.precio); vibrar(8);
+    $$('.plan[data-precio]').forEach(function (x) { var on = x === b; x.classList.toggle('tuyo', on); x.setAttribute('aria-pressed', on); x.querySelector('.marca').style.display = on ? '' : 'none'; });
+    var m = document.querySelector('#f [name=monto]'); if (m) m.value = String(precioElegido);
+  }); });
+  $('#zona').hidden = !(D.estado === 'reportado' || D.estado === 'cerrada');
+  $$('[data-abre]').forEach(function (b) { b.addEventListener('click', function () { var zz = $('#zona'); zz.hidden = false; zz.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+  revelar();
+}
+
+// La parte de abajo cambia según el momento: primero los datos, luego las cuentas y el aviso de pago.
+var precioElegido = null;   // lo que la persona eligió en las tarjetas de precio (preventa o día del evento)
+function montoActual() { return String(precioElegido != null ? precioElegido : D.precio); }
+function textoEnviar() { return D.registrado ? 'Ya transferí' : 'Guardar mis datos y avisar mi pago'; }
+function pintarZona() {
+  var z = $('#zona'), html;
+  var encabezado = function (ante, titulo, bajada) { return '<div class="encabezado"><div class="antetitulo">' + ante + '</div><h2 class="titular">' + titulo + '</h2>' + (bajada ? '<p class="bajada">' + bajada + '</p>' : '') + '</div>'; };
+  if (D.estado === 'reportado') {
+    html = '<div class="estado" style="padding:20px 0"><div class="circulo" style="--c:var(--naranja)">' + ico('arena') + '</div><h1 class="t-1">Estamos revisando tu pago</h1><p>Cuando un organizador lo confirme, te llega tu entrada por WhatsApp.</p></div>';
+  } else if (D.estado === 'cerrada') {
+    html = '<div class="estado" style="padding:20px 0"><div class="circulo" style="--c:var(--gris)">' + ico('candado') + '</div><h1 class="t-1">' + esc(D.motivo) + '</h1></div>';
+  } else {
+    var datos = '';
+    if (!D.registrado) datos = encabezado('Paso 1', 'Completa tus datos.', 'Tu nombre y tu apellido bastan. Solo los usamos para tu entrada.') +
+      '<div id="fd">' + D.nombres.slice(0, 1).map(function (n, k) {
+        return '<div class="ficha-persona" data-k="' + k + '"' + (k ? ' style="margin-top:28px"' : '') + '>' +
+          '<div class="lista">' +
+          '<label class="celda campo"><span>Nombre</span><input name="nombres" autocomplete="' + (k ? 'off' : 'given-name') + '" autocapitalize="words" placeholder="obligatorio" value="' + esc(n) + '"></label>' +
+          '<label class="celda campo"><span>Apellido</span><input name="apellidos" autocomplete="' + (k ? 'off' : 'family-name') + '" autocapitalize="words" placeholder="obligatorio"></label>' +
+          ('<label class="celda campo"><span>Cédula</span><input name="cedula" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 dígitos"></label>' +
+          '<label class="celda campo"><span>WhatsApp</span><input name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="0991234567"></label>' +
+          '<label class="celda campo"><span>Correo</span><input name="correo" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="opcional"></label>') +
+          '</div></div>';
+      }).join('') +
+      '<p class="pie-seccion">' + (D.nombres.length > 1 ? 'En la puerta, los dos entran con la cédula del titular. ' : 'Muestra esta misma cédula en la puerta. ') + 'No se puede cambiar después.</p></div>';
+    var bancos = D.bancos.map(function (b, i) {
+      var n = numeroCuenta(b);
+      return '<div class="celda cuenta"><span class="ficha" style="--c:var(--verde)">' + ico('banco') + '</span><span class="crece"><span class="numero">' + esc(n || ('Cuenta ' + (i + 1))) + '</span><span class="linea2">' + esc(b) + '</span></span>' +
+        (n ? '<button type="button" class="boton chico tinte copiar" data-copiar="' + esc(n) + '">' + ico('copiar') + 'Copiar</button>' : '') + '</div>';
+    }).join('');
+    html = '<form id="f" novalidate>' + datos + '<div style="margin-top:' + (D.registrado ? 0 : 34) + 'px"></div>' + encabezado(D.registrado ? 'Paso 2' : 'Paso 2 · Transfiere', 'Realiza tu transferencia.', 'A cualquiera de estas cuentas.') +
+      '<div class="lista con-fichas">' + bancos + '</div>' +
+      '<button type="button" class="boton gris" id="pedirEfectivo" style="margin-top:14px">Solicitar pago en efectivo</button><p class="pie-seccion" id="efeMsg">¿Prefieres pagar en mano? Pídelo aquí y el organizador te contacta.</p>' +
+      '<div class="seccion"><div class="cab-seccion">Aviso de pago</div><div class="lista">' +
+      '<label class="celda campo"><span>Banco</span><input name="banco" list="listaBancos" autocomplete="off" placeholder="¿En qué banco depositaste?"><datalist id="listaBancos"><option value="Pichincha"><option value="Guayaquil"><option value="Produbanco"><option value="Pacífico"><option value="Otro"></datalist></label>' +
+      '<label class="celda campo"><span>Comprobante</span><input name="comprobante" inputmode="numeric" autocomplete="off" placeholder="Número"></label>' +
+      '<label class="celda campo"><span>Monto</span><span class="prefijo">$</span><input name="monto" inputmode="decimal" value="' + montoActual() + '"></label>' +
+      '<div class="celda"><span class="ficha" style="--c:var(--indigo)">' + ico('foto') + '</span>' +
+        '<span class="crece"><span>Foto del comprobante</span><span class="linea2" id="fotoTxt">Opcional · si no puedes subirla, envía igual sin foto</span></span><img id="mini" class="mini" alt=""></div>' +
+      '</div>' +
+      '<div class="dos-botones"><button type="button" class="boton gris" id="btnCamara">Tomar foto</button><button type="button" class="boton gris" id="btnGaleria">Elegir de la galería</button></div>' +
+      '<input type="file" accept="image/*" capture="environment" id="camara" class="archivo"><input type="file" accept="image/*" id="archivo" class="archivo">' +
+      '<button type="button" class="enlace-quitar" id="quitarFoto" style="display:none">Quitar foto</button></div>' +
+      '<button class="boton" id="enviar" type="submit" style="margin-top:24px">' + textoEnviar() + '</button></form>';
+  }
+  z.innerHTML = html + '<p class="privado">Desarrollado por <b>Miguel Reina</b> · empresa <b>Iceberg Tech SAS</b></p>';
+  $$('[data-copiar]', z).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-copiar');
+      copiarTexto(v).then(function () {
+        vibrar(10); aviso('Número de cuenta copiado', 'check');
+        b.classList.add('hecho'); b.innerHTML = ico('check') + 'Copiado';
+        setTimeout(function () { b.classList.remove('hecho'); b.innerHTML = ico('copiar') + 'Copiar'; }, 1800);
+      }, function () { prompt('Copia el número:', v); });
+    });
+  });
+  var f = $('#f'); if (f) prepararFormulario(f);
+  var fd = $('#fd'); if (fd) fd.addEventListener('input', function (e) { var c = e.target.closest('.campo'); if (c) c.classList.remove('mal'); });
+}
+
+// Valida en el teléfono lo mismo que el servidor, para avisar al instante.
+function cedulaValida(c) {
+  if (!/^\d{10}$/.test(c)) return false;
+  var p = +c.slice(0, 2); if (!((p >= 1 && p <= 24) || p === 30) || +c[2] >= 6) return false;
+  var s = 0; for (var i = 0; i < 9; i++) { var v = +c[i] * (i % 2 ? 1 : 2); s += v > 9 ? v - 9 : v; }
+  return (10 - s % 10) % 10 === +c[9];
+}
+function ocupado(b, si, texto) { b.disabled = si; b.innerHTML = si ? cargador() : texto; }
+
+// Lee y valida las fichas de datos. Devuelve { fichas, malo } (malo = el primer campo con error).
+function recogerFichas() {
+  var fichas = [], malo = null;
+  $$('#fd .ficha-persona').forEach(function (g) {
+    var v = function (n) { return g.querySelector('[name=' + n + ']'); };
+    var pareja2 = !v('cedula');   // la segunda persona de una pareja solo escribe nombre y apellido; lo demás es del titular
+    var d = { nombres: v('nombres').value.trim(), apellidos: v('apellidos').value.trim(), cedula: pareja2 ? '' : v('cedula').value.replace(/\D/g, ''), whatsapp: pareja2 ? '' : v('whatsapp').value.trim(), correo: pareja2 ? '' : v('correo').value.trim() };
+    [['nombres', !!d.nombres], ['apellidos', !!d.apellidos], ['cedula', pareja2 || cedulaValida(d.cedula)], ['whatsapp', pareja2 || d.whatsapp.replace(/\D/g, '').length >= 9]].forEach(function (x) {
+      if (!x[1]) { v(x[0]).closest('.campo').classList.add('mal'); malo = malo || v(x[0]); }
+    });
+    fichas.push(d);
+  });
+  if (fichas.length === 1 && D.nombres.length > 1) fichas.push({ nombres: String(D.nombres[1] || 'Pareja').trim(), apellidos: fichas[0].apellidos, cedula: '', whatsapp: '', correo: '' });   // la pareja usa la cédula y el WhatsApp del titular
+  return { fichas: fichas, malo: malo };
+}
+
+var foto = null;
+// Si el celular no puede achicar la foto (pasa en algunos Android), se envía el archivo tal cual.
+function leerOriginal(file) {
+  return new Promise(function (ok, mal) {
+    if (file.size > 2e6) return mal();
+    var r = new FileReader();
+    r.onload = function () { ok(r.result); }; r.onerror = mal; r.readAsDataURL(file);
+  });
+}
+function comprimir(file) {
+  return new Promise(function (ok, mal) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', .68));
+    };
+    img.onerror = mal; img.src = url;
+  });
+}
+function prepararFormulario(f) {
+  var fotoLista = Promise.resolve();   // el envío la espera: tocar "Ya transferí" muy rápido no pierde la foto
+  foto = null;
+  if (/Android/i.test(navigator.userAgent)) f.querySelector('.seccion').insertAdjacentHTML('beforeend', '<p class="privado">¿No se abre tu galería? Toca ⋮ arriba a la derecha y elige «Abrir en Chrome».</p>');
+  $('#btnCamara').addEventListener('click', function () { $('#camara').click(); });
+  $('#btnGaleria').addEventListener('click', function () { $('#archivo').click(); });
+  $('#quitarFoto').addEventListener('click', function () { foto = null; fotoLista = Promise.resolve(); $('#mini').style.display = 'none'; $('#fotoTxt').textContent = 'Opcional · si no puedes subirla, envía igual sin foto'; $('#quitarFoto').style.display = 'none'; $('#archivo').value = ''; $('#camara').value = ''; });
+  function alElegir(e) {
+    var file = e.target.files[0]; if (!file) return;
+    foto = null; $('#fotoTxt').textContent = 'Preparando la foto…';
+    fotoLista = comprimir(file).catch(function () { return leerOriginal(file); }).then(function (u) { foto = u; var m = $('#mini'); m.src = u; m.style.display = 'block'; $('#fotoTxt').textContent = 'Foto lista ✓'; $('#quitarFoto').style.display = 'block'; })
+      .catch(function () { foto = null; $('#fotoTxt').textContent = 'No se pudo leer. Elige otra o envía sin foto'; avisoError('No se pudo leer la foto. Puedes enviar sin ella'); });
+  }
+  $('#archivo').addEventListener('change', alElegir); $('#camara').addEventListener('change', alElegir);
+  // Identificador de este aviso de pago: si se corta la red y se reintenta, el servidor no lo cuenta dos veces.
+  var opPago = 'pg-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = { banco: f.banco.value.trim(), comprobante: f.comprobante.value.trim(), monto: f.monto.value.trim(), op: opPago };
+    var rec = D.registrado ? null : recogerFichas();   // si aún no hay datos, primero se revisan (todo se valida ANTES de guardar algo)
+    if (rec && rec.malo) { rec.malo.focus(); avisoError(rec.malo.name === 'cedula' ? 'Revisa la cédula' : rec.malo.name === 'whatsapp' ? 'Revisa el WhatsApp' : 'Completa tu nombre y tu apellido'); return; }
+    var falta = !d.banco ? 'banco' : !d.comprobante ? 'comprobante' : !d.monto ? 'monto' : '';
+    if (falta) { f[falta].closest('.campo').classList.add('mal'); f[falta].focus(); avisoError('Completa el banco, el comprobante y el monto'); return; }
+    var b = $('#enviar'); ocupado(b, true);
+    var fallo = function (m) { ocupado(b, false, textoEnviar()); avisoError(m); };
+    var avisarPago = function () {
+      fotoLista.then(function () {
+        if (foto) { d.fotoBase64 = foto.split(',')[1]; d.fotoTipo = (foto.match(/^data:([^;]+)/) || [])[1] || 'image/jpeg'; }
+        google.script.run.withSuccessHandler(function (r) {
+          if (r && r.ok) { sonidoCompra(); vibrar([12, 60, 24]); pantallaEstado('check', 'var(--verde)', '¡Listo!', r.mensaje); }
+          else fallo((r && r.mensaje) || 'No se pudo enviar');
+        }).withFailureHandler(function () { fallo('Sin conexión. Intenta otra vez.'); }).reportarPago(D.codigo, d);
+      });
+    };
+    if (D.registrado) { avisarPago(); return; }
+    google.script.run.withSuccessHandler(function (r) {
+      if (r && r.ok) { D.registrado = true; D.nombres = r.nombres; avisarPago(); }
+      else fallo((r && r.mensaje) || 'No se pudo guardar tus datos');
+    }).withFailureHandler(function () { fallo('Sin conexión. Intenta otra vez.'); })
+      .registrarDatos(D.codigo, rec.fichas, (window.__opReg = window.__opReg || ('rg-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36))));
+  });
+  var pe = $('#pedirEfectivo');
+  if (pe) pe.addEventListener('click', function () {
+    pe.disabled = true; var msg = $('#efeMsg'); msg.textContent = 'Enviando…';
+    google.script.run.withSuccessHandler(function (r) {
+      msg.textContent = (r && r.mensaje) || 'No se pudo enviar. Intenta otra vez.';
+      if (r && r.ok) {
+        pe.textContent = 'Pedido enviado ✓';
+        if (D.contactoOrg) window.open('https://wa.me/' + D.contactoOrg + '?text=' + encodeURIComponent('Hola, quiero pagar mi entrada de I ❤ CHONE en efectivo.'), '_blank');
+      } else pe.disabled = false;
+    }).withFailureHandler(function () { msg.textContent = 'Sin conexión. Intenta otra vez.'; pe.disabled = false; }).solicitarEfectivo(D.codigo);
+  });
+  f.addEventListener('input', function (e) { var c = e.target.closest('.campo'); if (c) c.classList.remove('mal'); });
+}
+render();
+</script>
+</body>
+</html>
